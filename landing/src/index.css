@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --lime: #c8f135;
+  --bg: #0a0a0a;
+  --surface: #111111;
+  --surface2: #181818;
+  --line: #222222;
+  --text1: #f0f0f0;
+  --text2: #888888;
+  --text3: #444444;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: var(--bg);
+  color: var(--text1);
+  overflow-x: hidden;
+}
+
+/* ── Noise/grid texture ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.015) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Mono label ── */
+.mono {
+  font-family: 'Space Mono', monospace;
+  font-size: .68rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* ── Pill ── */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-family: 'Space Mono', monospace;
+  font-size: .65rem;
+  letter-spacing: .08em;
+  color: var(--text2);
+  background: var(--surface);
+}
+
+/* ── Feature card ── */
+.feat-card {
+  flex-shrink: 0;
+  width: 280px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 28px 24px;
+  background: var(--surface);
+  transition: border-color .2s;
+}
+.feat-card:hover { border-color: #333; }
+
+/* ── How-it-works card ── */
+.how-card {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 28px 24px;
+  background: var(--surface);
+}
+
+/* ── Divider ── */
+.divider {
+  height: 1px;
+  background: var(--line);
+}
+
+/* ── Focus toggle ── */
+.focus-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 8px;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  user-select: none;
+}
+.focus-toggle .knob {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid #333;
+  transition: transform .25s cubic-bezier(.4,0,.2,1), background .25s;
+}
+.focus-toggle.active .knob {
+  transform: translateX(20px);
+  background: var(--lime);
+}
+.focus-toggle .label {
+  font-family: 'Space Mono', monospace;
+  font-size: .65rem;
+  letter-spacing: .1em;
+  color: var(--text2);
+  transition: color .25s;
+}
+.focus-toggle.active .label { color: var(--lime); }
+
+/* ── Horizontal scroll snap ── */
+.feat-scroll {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+.feat-scroll::-webkit-scrollbar { display: none; }
+.feat-scroll > * { scroll-snap-align: start; }
+
+/* ── SVG wave line ── */
+.wave-path {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: drawWave 2s cubic-bezier(.4,0,.2,1) .4s forwards;
+}
+@keyframes drawWave {
+  to { stroke-dashoffset: 0; }
+}
+
+/* ── Animate fade-in-up (CSS fallback if no JS) ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
