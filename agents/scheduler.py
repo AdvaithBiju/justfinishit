@@ -103,13 +103,17 @@ def _strip_commitment_overlaps(schedule: dict, availability: dict) -> dict:
 
 
 def _fix_consecutive_breaks(schedule: dict) -> dict:
-    """Remove any break block that immediately follows another break block."""
+    """Remove break blocks that appear within 90 minutes of a previous break."""
     for day_entry in schedule.get("days", []):
         blocks = sorted(day_entry.get("blocks", []), key=lambda b: _t2m(b.get("start", "00:00")))
         kept = []
+        last_break_end = -999
         for block in blocks:
-            if block.get("is_break") and kept and kept[-1].get("is_break"):
-                continue  # skip back-to-back break
+            if block.get("is_break"):
+                start = _t2m(block.get("start", "00:00"))
+                if start - last_break_end < 90:
+                    continue
+                last_break_end = _t2m(block.get("end", "00:00"))
             kept.append(block)
         day_entry["blocks"] = kept
     return schedule

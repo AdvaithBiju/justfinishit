@@ -72,10 +72,18 @@ def schedule_stream():
 
             yield f"data: {json.dumps({'step': 3, 'status': 'running', 'msg': 'Building your weekly plan...'})}\n\n"
             chronotype = profile.get("chronotype", "neutral")
+            # Use client's local time so past-block filtering is timezone-correct
+            try:
+                _t = now.get("time", "")       # "HH:MM"
+                _d = now.get("date", "")       # "Thursday, June 19"
+                _d = _d.split(", ", 1)[-1]    # "June 19"
+                now_dt = datetime.strptime(f"{_d} {datetime.now().year} {_t}", "%B %d %Y %H:%M")
+            except Exception:
+                now_dt = datetime.now()
             schedule = build_schedule(
                 free_time_map,
                 task_metadata,
-                now_dt=datetime.now(),
+                now_dt=now_dt,
                 availability=availability,
                 chronotype=chronotype,
                 date_locked_tasks=date_locked,
