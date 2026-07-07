@@ -2,6 +2,10 @@
 
 A smart to-do scheduler that turns your weekly availability and task list into a beautifully laid-out weekly plan, using a 3-agent AI pipeline.
 
+## Deployment
+
+https://jfi-landing.vercel.app/
+
 ## How It Works
 
 ```
